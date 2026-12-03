@@ -6,4 +6,5 @@
   <Project Path="OrderService.API/OrderService.API.csproj" />
   <Project Path="ProductService.API/ProductService.API.csproj" />
   <Project Path="RetailOrdering.AppHost/RetailOrdering.AppHost.csproj" />
+  <Project Path="RetailOrdering.ServiceDefaults/RetailOrdering.ServiceDefaults.csproj" />
 </Solution>

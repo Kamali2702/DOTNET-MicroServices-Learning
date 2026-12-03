@@ -8,7 +8,8 @@ var productService = builder.AddDotnetProject(
 // Register OrderService
 var orderService = builder.AddDotnetProject(
     "orderservice",
-    "../OrderService.API/OrderService.API.csproj");
+    "../OrderService.API/OrderService.API.csproj")
+    .WithReference(productService);
 
 // Register API Gateway
 var apiGateway = builder.AddDotnetProject(
