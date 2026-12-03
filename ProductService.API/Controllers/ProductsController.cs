@@ -15,6 +15,15 @@ public class ProductsController : ControllerBase
         _productService = productService;
     }
 
+    [HttpGet("instance")]
+    public IActionResult GetInstance()
+    {
+        return Ok(new
+        {
+            Instance = Environment.GetEnvironmentVariable("ASPNETCORE_URLS")
+        });
+    }
+
     [HttpGet]
     public ActionResult<IReadOnlyCollection<ProductResponse>> GetAll()
     {
