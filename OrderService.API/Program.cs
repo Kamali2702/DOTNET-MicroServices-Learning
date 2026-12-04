@@ -24,6 +24,10 @@ builder.Services.AddSingleton<ProductServiceClient>();
 
 var app = builder.Build();
 
+Console.WriteLine(
+    $"RabbitMQ URI configured: {!string.IsNullOrWhiteSpace(
+        Environment.GetEnvironmentVariable("MESSAGING_URI"))}");
+
 app.MapDefaultEndpoints();
 
 if (app.Environment.IsDevelopment())
