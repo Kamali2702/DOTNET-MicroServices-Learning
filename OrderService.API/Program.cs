@@ -1,5 +1,6 @@
 
 using OrderService.API.Clients;
+using OrderService.API.Messaging;
 using OrderService.API.Services;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -21,8 +22,16 @@ builder.Services.AddHttpClient("ProductService", client =>
 });
 
 builder.Services.AddSingleton<ProductServiceClient>();
+builder.Services.AddSingleton<RabbitMqConnection>();
 
 var app = builder.Build();
+
+var rabbitConnection =
+    app.Services.GetRequiredService<RabbitMqConnection>();
+
+await rabbitConnection.GetConnectionAsync();
+
+Console.WriteLine("Successfully connected to RabbitMQ!");
 
 Console.WriteLine(
     $"RabbitMQ URI configured: {!string.IsNullOrWhiteSpace(
