@@ -14,6 +14,8 @@ var orderService = builder.AddDotnetProject(
 // Register API Gateway
 var apiGateway = builder.AddDotnetProject(
     "apigateway",
-    "../ApiGateway/ApiGateway.csproj");
+    "../ApiGateway/ApiGateway.csproj")
+    .WithReference(productService)
+    .WithReference(orderService);
 
 builder.Build().Run();
