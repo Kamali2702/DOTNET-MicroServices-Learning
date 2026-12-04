@@ -20,7 +20,10 @@ public class ProductsController : ControllerBase
     {
         return Ok(new
         {
-            Instance = Environment.GetEnvironmentVariable("ASPNETCORE_URLS")
+            MachineName = Environment.MachineName,
+            ProcessId = Environment.ProcessId,
+            LocalPort = HttpContext.Connection.LocalPort,
+            InstanceId = Environment.GetEnvironmentVariable("APP_INSTANCE_ID")
         });
     }
 

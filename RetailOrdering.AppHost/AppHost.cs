@@ -3,7 +3,8 @@ var builder = DistributedApplication.CreateBuilder(args);
 // Register ProductService
 var productService = builder.AddDotnetProject(
     "productservice",
-    "../ProductService.API/ProductService.API.csproj");
+    "../ProductService.API/ProductService.API.csproj")
+    .WithReplicas(3);
 
 // Register OrderService
 var orderService = builder.AddDotnetProject(
