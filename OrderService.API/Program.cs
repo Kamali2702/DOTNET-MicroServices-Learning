@@ -23,6 +23,7 @@ builder.Services.AddHttpClient("ProductService", client =>
 
 builder.Services.AddSingleton<ProductServiceClient>();
 builder.Services.AddSingleton<RabbitMqConnection>();
+builder.Services.AddSingleton<OrderMessagePublisher>();
 
 var app = builder.Build();
 
