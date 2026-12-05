@@ -60,10 +60,13 @@ public sealed class OrderMessageConsumer(
                     order.ProductName,
                     order.Quantity);
 
+                
+
                 await channel.BasicAckAsync(
                     eventArgs.DeliveryTag,
                     multiple: false,
                     cancellationToken: stoppingToken);
+                
             }
             catch (Exception ex)
             {
